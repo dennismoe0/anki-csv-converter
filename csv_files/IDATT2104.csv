@@ -1,0 +1,72 @@
+[V23-Q2] Hva er rett om tjenester og protokoller? (HTTPS/TLS);HTTPS er en sikker tjeneste som bruker TLS isteden for TCP (eller over TCP).
+[V23-Q2] Kan et lag i lagmodellen velge blant tilgjengelige tjenester fra laget over?;Nei, et lag tilbyr tjenester til laget over, og bruker tjenester fra laget under.
+[V23-Q3] Hvordan håndterer TCP en pakke med feil sjekksum?;Pakken blir kastet uten å sende varsel (silent discard).
+[V23-Q3] Hvordan håndterer IPv4 en pakke med feil sjekksum?;Pakken blir kastet (stille).
+[V23-Q4] Hva er rett om MAC-adresser (lenkelag)?;Første halvdel av adressen angir produsenten av nettverkskortet (OUI).
+[V23-Q6] Hvordan sjekke om et digitalt sertifikat er forfalsket?;Kontrollere sertifikatets avtrykk (signatur) ved å dekryptere det med utsteders (CA) offentlige nøkkel.
+[V23-Q8] Hvordan skiller DNS mellom web og epost for samme domene (ntnu.no)?;DNS bruker et type-felt (Record Type: A/AAAA vs MX) for å skille forespørsler.
+[V23-Q9] HTTP Header: Keep-Alive;Kan unngå å kople ned TCP etter hver overført fil.
+[V23-Q9] HTTP Header: If-Modified-Since;Kan gjenbruke innhold i lokalt mellomlager (Caching).
+[V23-Q9] HTTP Header: Cookie;Kan bruke tilstandsfull informasjon (State).
+[V23-Q9] HTTP Header: Host;Kan kople til bestemt domenenavn på en webserver (Virtual Hosting).
+[V23-Q10] Hvorfor fikk vi MIME i epost?;For å tilpasse SMTP (som kun støtter ASCII) til å kunne sende nasjonale tegnsett og binære vedlegg.
+[V23-Q11] Når starter TCP nedkopling (Connection Teardown)?;Når sender eller mottaker velger å sende en pakke med FIN-flagg.
+[V23-Q12] Hvordan oppnår TCP pålitelig dataoverføring?;Ved at mottaker sender kvitteringer (ACK) til avsender for mottatte segmenter, og retransmisjon ved manglende ACK.
+[V23-Q13] Hvordan finner en enhet adresser til mottakere på nettverkslaget (L3)?;En PC finner rett mottakeradresse ved å søke i IP-routingtabeller (eller via DNS for å finne IP først).
+[V23-Q13] Hvordan finner en enhet MAC-adresser (L2)?;Ved hjelp av ARP-protokollen.
+[V23-Q15] Når brukes NAT (Network Address Translation)?;Når man har private IP-adresser på innsiden som skal kommunisere med offentlige IP-adresser på internett.
+[V23-Q17] Når sender en PC pakker til Default Gateway sin MAC-adresse?;Når PCen skal kommunisere med en enhet på et eksternt nettverk (utenfor eget subnett).
+[V23-Q18] Hvordan finner en enhet mottaker på lenkelaget?;Ved hjelp av ARP-protokollen (IPv4) eller NDP (IPv6).
+[V23-Q19] Hva er oppgaven til LLC (Logical Link Control)?;Multiplexing av protokoller (gjør det mulig å kjøre både IPv4 og IPv6 over samme Ethernet).
+[V23-Q19] Hva er oppgaven til MAC (Media Access Control)?;Adressering og tilgangskontroll til mediet (CSMA/CD).
+[V24-Q2] Hvilket lag ligger under applikasjonslaget?;Transportlaget
+[V24-Q2] Hvilket lag ligger over fysisk lag?;Lenkelaget
+[V24-Q2] Hvilken protokoll hører til Applikasjonslaget?;SMTP
+[V24-Q2] Hvilken protokoll hører til Lenkelaget?;802.11 (WiFi) eller Ethernet
+[V24-Q2] Hvilken protokoll hører til Nettverkslaget?;IPv4 / ICMP
+[V24-Q2] Hvilken protokoll hører til Transportlaget?;UDP / TCP
+[V24-Q3] Hva er sant om nettverkskort og adressering?;Første halvdel av lenkelagsadressen (MAC) angir produsenten.
+[V24-Q4] Hvor finner man headerfeltet "Host: <Name>";HTTP Header
+[V24-Q4] Hvor finner man headerfeltet "MAC destination address";802.3 / 802.11 Header (Lenkelag/Ethernet)
+[V24-Q4] Hvor finner man headerfeltet "TTL";IPv4 Header
+[V24-Q4] Hvor finner man headerfeltet "Source Port";TCP eller UDP Header
+[V24-Q4] Hvor finner man headerfeltet "Next Header";IPv6 Header
+[V24-Q4] Hvor finner man headerfeltet "Sequence Number";TCP Header
+[V24-Q5] Hvilket lag gir forbindelse ende-ende mellom applikasjoner?;Transportlaget
+[V24-Q5] Hvilket lag overfører mellom noder innenfor et subnett?;Lenkelaget
+[V24-Q5] Hvilket lag kan etablere VPN?;Nettverkslaget (IPSec) eller Transport/Applikasjon (SSL/TLS VPN), men ofte assosiert med L3 tunneling.
+[V24-Q5] Hvilket lag benytter WPA2?;Lenkelaget (Data Link Layer - WiFi).
+[V24-Q8] Hva bidrar MIME til?;Tilpasser SMTP til å støtte binærfiler og nasjonale tegnsett.
+[V24-Q9] Hva brukes "Type"-feltet i DNS til?;Skille mellom ulike ressurstyper (f.eks. A-record for IP, MX for mail).
+[V24-Q10] Hvordan vet IP hvilken transportprotokoll pakken skal til?;IP har et "Protocol"-felt i headeren (f.eks. 6 for TCP, 17 for UDP).
+[V24-Q12] TCP Regnestykke: Klient sender Seq:101, Payload:619. Hva blir ACK fra tjener?;720 (101 + 619).
+[V24-Q12] TCP Regnestykke: Tjener svarer med Seq:317. Hva var Klientens forrige ACK?;317 (ACK bekrefter neste forventede byte).
+[V24-Q13] Hvordan starter TCP nedkopling?;En av partene sender et segment med FIN-flagget satt.
+[V24-Q15] AES er en metode for?;Symmetrisk kryptering (bruker felles nøkkel).
+[V24-Q15] RSA er en metode for?;Asymmetrisk kryptering (bruker offentlig og privat nøkkel).
+[V24-Q15] SHA er en metode for?;Kryptografisk hashing (brukes for integritet).
+[V24-Q15] Et digitalt sertifikat verifiseres ved å bruke?;Utsteders (CA) offentlige nøkkel.
+[V24-Q17] Gitt /22 maske (255.255.252.0) og IP 10.24.20.83. Hva er nettverksadressen?;10.24.20.0 (Fordi tredje oktett er 20. 20 i binært er 00010100. Masken /22 dekker de første 6 bitene i tredje oktett).
+[V24-Q17] Hvor mange noder i et /22 nett?;1022 (1024 totalt minus nettverksadresse og broadcast).
+[V24-Q18] Hva angir TTL?;Grensen for antall ruterhopp (minker med 1 per ruter).
+[V24-Q19] NAT: Svarpakke fra internett til NAT-ruter. Hvilken Destinasjon-IP har den?;NAT-ruterens offentlige IP-adresse.
+[V24-Q20] To nettverkskort (WiFi+Ethernet). Hvordan velger PCen?;Bruker kortet som PC-ens rutingtabell bestemmer (ofte basert på metric/kostnad).
+[V24-Q21] Pakkeforløp (Diagram): Fra PC (via R1, R2) til Server. I punkt X (mellom R1 og R2), hva er Avsender IP?;10.0.0.15 (PC1s IP - endres aldri).
+[V24-Q21] Pakkeforløp (Diagram): I punkt X, hva er Avsender MAC?;CC:CC (R1s utgående interface MAC).
+[V24-Q21] Pakkeforløp (Diagram): I punkt X, hva er Mottaker IP?;10.0.3.47 (Server IP - endres aldri).
+[V24-Q21] Pakkeforløp (Diagram): I punkt X, hva er Mottaker MAC?;DD:DD (R2s inngående interface MAC).
+[V24-Q22] Hva benyttes ARP til?;Finne MAC-adressen til en kjent destinasjon-IP.
+[V24-Q23] Hva utgjør et kollisjonsdomene?;Brukere på et delt overføringsmedium (f.eks. Hub eller gammel Coax, eller en port på en switch).
+[V24-Q23] Hva utgjør et kringkastingsdomene (Broadcast Domain)?;Brukere på samme IP-subnett (stoppes av rutere).
+[V22-Q2] ARP brukes til?;Finne MAC-adressen til destinasjon IP.
+[V22-Q3] Protokollfelt: Sequence Number hører til?;TCP
+[V22-Q3] Protokollfelt: Hop Limit hører til?;IPv6
+[V22-Q3] Protokollfelt: Type AAAA hører til?;DNS
+[V22-Q3] Protokollfelt: Preamble hører til?;Ethernet (Fysisk/Lenke)
+[V22-Q5] TCP Regning: To segmenter på 5 bytes hver, start seq 1. Hva er ACK etter begge?;11 (1 + 5 + 5).
+[V22-Q6] Rutetabell: Hva forteller den?;Hvilket IP-grensesnitt som må brukes for å nå en bestemt gateway/nettverk.
+[V22-Q7] Hashing brukes til?;Kontrollere integritet (at data ikke er endret).
+[V22-Q8] Gitt IP 192.168.13.12 /25 (Maske .128). Hva er nettadressen?;192.168.13.0
+[V22-Q8] Gitt IP 192.168.13.12 /25. Hva er høyeste nodeadresse?;192.168.13.126 (127 er broadcast).
+[V22-Q9] Pakkeforløp (Samme diagram som V24). I punkt X, Avsender IP?;10.0.0.15 (PC1).
+[V22-Q9] Pakkeforløp (Samme diagram som V24). I punkt X, Avsender MAC?;CC:CC (Router 1).
